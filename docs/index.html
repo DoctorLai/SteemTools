@@ -137,16 +137,16 @@
 
       <h2>3. Check voting power and reputation</h2>
       <p>
-        The <b>General</b> tab shows each account's voting power, when it will be full again, and
-        its reputation. Below them is the status of the node, the Steem server that the extension
-        gets its data from.
+        The <b>General</b> tab shows each account's voting power, when it will be full again, its
+        reputation and its estimated value in US dollars. The estimate needs market prices for both
+        STEEM and SBD. Below the accounts you can check the status of the Steem node.
       </p>
       <p>
         <img
           src="popup.png"
-          width="786"
-          height="530"
-          alt="The General tab of the popup, with the voting power and reputation of four accounts and the status of the Steem node"
+          width="770"
+          height="610"
+          alt="The General tab of the popup, with the voting power, reputation and value of four accounts and the status of the Steem node"
         />
       </p>
       <p>
@@ -183,7 +183,9 @@
           <b>Reputation Calculator</b> turns the raw number from the blockchain into the usual
           score. For example, 95832978796820 becomes 69.
         </li>
-        <li><b>Basic Information</b> shows an account's voting power and reputation.</li>
+        <li>
+          <b>Basic Information</b> shows voting power, reputation and estimated account value.
+        </li>
         <li>
           <b>Steem Nodes Ping Tests</b> measures the time to each node. A node that is offline can
           show a time too.
@@ -247,13 +249,9 @@
           again later.
         </li>
         <li>
-          <b
-            >The Delegate button says SteemConnect, or Delegators, Your Voted Witnesses or the
-            Steem-Js example doesn't work.</b
-          >
-          You have version 1.1.0 from the Chrome Web Store. Update the extension, or
-          <a href="#install">run it from the source code</a>. Don't enter a key on steemconnect.com:
-          SteemConnect has closed, and its address now leads to an unrelated site.
+          <b>The Delegate button says SteemConnect.</b> Don't enter a key on steemconnect.com.
+          SteemConnect has closed. Update to version 1.1.1 or later, or
+          <a href="#install">run the extension from source</a>.
         </li>
       </ul>
 
@@ -278,9 +276,8 @@
             <b>Save</b>，然后关闭弹出窗口，再重新打开。
           </li>
           <li>
-            <b>查看账户。</b><b>General</b> 显示每个账户的投票能量、恢复到 100% 所需的时间和声望。<b
-              >Data</b
-            >
+            <b>查看账户。</b><b>General</b> 显示每个账户的投票能量、恢复到 100%
+            所需的时间、声望和美元估值。<b>Data</b>
             显示最新区块和 STEEM 价格等区块链信息。
           </li>
           <li>
@@ -307,9 +304,8 @@
           </li>
         </ol>
         <p>
-          如果 <b>Delegate</b> 中的按钮写的是 SteemConnect，说明您使用的是应用商店的 1.1.0
-          版，请更新扩展。不要在 steemconnect.com 输入密钥：SteemConnect
-          已经关闭，这个网址现在指向无关的网站。
+          如果 <b>Delegate</b> 中的按钮写的是 SteemConnect，请不要在 steemconnect.com 输入密钥。
+          SteemConnect 已经关闭，请更新到 1.1.1 或更高版本。
         </p>
       </section>
     </main>

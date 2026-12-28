@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.1] - 2026-12-28
 
 ### Added
 
@@ -24,6 +24,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The extension's icons no longer contain an invalid PNG chunk, which makes the Chrome
   Web Store reject the package.
 - The node list no longer offers two nodes that no longer exist.
+- Account value estimates use STEEM and SBD market prices. If either price is missing,
+  the next lookup retries instead of showing an invalid value.
+- Voting power uses the selected node and UTC timestamps. The bar turns orange below
+  60% and red below 30%.
+- Accounts with zero raw reputation show the neutral score of 25.
+- Enter starts a single Account Profile Lookup, even after repeated clicks.
+- Missing profile fields, curation stats and SteemSQL data no longer cause errors or
+  show "undefined".
 
 ### Security
 
@@ -130,6 +138,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rendered, so a failed request's body (for example a Cloudflare challenge page)
   can no longer inject markup into the popup or trip the content-security policy.
 
-[Unreleased]: https://github.com/DoctorLai/SteemTools/compare/v1.1.0...HEAD
+[1.1.1]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.1.1
 [1.1.0]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.1.0
 [1.0.0]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.0.0
