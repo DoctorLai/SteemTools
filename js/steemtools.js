@@ -244,9 +244,9 @@ const getYourDownvotes = () => {
               s +=
                 '<td>' +
                 getSteemUrl(result[i]['author']) +
-                '<BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                '<BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                 result[i]['author'] +
-                '/level.png"></td>';
+                '/avatar/small"></td>';
               s +=
                 '<td>' +
                 '<a target=_blank rel=nofollow href="https://steemit.com/@' +
@@ -298,12 +298,7 @@ function getServerInfo(server, dom) {
     success: function (result) {
       let s = '<ul>';
       s += '<li><B>Server: </B>' + server + '</li>';
-      s +=
-        "<li><B>SteemSQL Block Number: </B><a target=_blank href='https://steemdb.com/block/" +
-        result['block_num'] +
-        "'>" +
-        result['block_num'] +
-        '</a></li>';
+      s += '<li><B>SteemSQL Block Number: </B>' + result['block_num'] + '</li>';
       s += '<li><B>Timestamp: </B>' + result['timestamp'] + '</li>';
       s += '<li><B>Gap: </B>' + result['seconds'] + ' seconds</li>';
       s += '</ul>';
@@ -873,9 +868,9 @@ document.addEventListener(
                 s +=
                   '<td>' +
                   getSteemUrl(result[i]['voter']) +
-                  '<BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '<BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['voter'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s +=
                   '<td>' +
                   '<a target=_blank rel=nofollow href="https://steemit.com/@' +
@@ -1022,25 +1017,17 @@ document.addEventListener(
               for (var i = 0; i < result.length; i++) {
                 s += '<tr>';
                 s += '<td>' + result[i]['block_num'] + '</td>';
-                var x = encodeURIComponent(
-                  'https://steemit.com/@' + id + '/' + result[i]['permlink']
-                );
                 var y = restore(result[i]['permlink']);
-                s +=
-                  '<td><a target=_blank rel=nofollow href="https://phist.steemdata.com/history?identifier=' +
-                  x +
-                  '">' +
-                  result[i]['permlink'] +
-                  '</a></td>';
+                s += '<td>' + result[i]['permlink'] + '</td>';
                 s += '<td><a target=_blank rel=nofollow href="' + y + '">' + 'Post' + '</a></td>';
                 s +=
                   '<td><a target=_blank rel=nofollow href="https://steemit.com/@' +
                   result[i]['witness'] +
                   '">@' +
                   result[i]['witness'] +
-                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['witness'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s += '<td>' + result[i]['time'] + '</td>';
                 s += '</tr>';
               }
@@ -1117,9 +1104,9 @@ document.addEventListener(
                   result[i]['delegator'] +
                   '">@' +
                   result[i]['delegator'] +
-                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['delegator'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s += '<td>' + result[i]['sp'].toFixed(2) + '</td>';
                 s += '<td>' + vests.toFixed(2) + '</td>';
                 s += '<td>' + result[i]['time'] + '</td>';
@@ -1192,9 +1179,9 @@ document.addEventListener(
                   result[i]['delegatee'] +
                   '">@' +
                   result[i]['delegatee'] +
-                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['delegatee'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s += '<td>' + result[i]['sp'].toFixed(2) + '</td>';
                 s += '<td>' + result[i]['vests'].toFixed(2) + '</td>';
                 s += '<td>' + result[i]['time'] + '</td>';

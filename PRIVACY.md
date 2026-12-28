@@ -49,7 +49,7 @@ including:
   Cloudflare Worker) to fetch aggregated data such as delegators, downvotes,
   witnesses and deleted comments. These requests include the Steem account id you
   are querying.
-- Public avatar/board images (for example `steemitboard.com`).
+- Account pictures from `steemitimages.com`, the image server of steemit.com.
 
 On supported Steem front-ends, the content script sends the post author and
 permlink to a helper API to display the list of resteems.
