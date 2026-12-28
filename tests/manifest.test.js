@@ -59,6 +59,33 @@ describe('manifest.json', () => {
     }
   });
 
+  it('opens the same tools at full width without changing the toolbar popup', () => {
+    const html = fs.readFileSync(path.join(root, manifest.action.default_popup), 'utf8');
+    const { body } = new DOMParser().parseFromString(html, 'text/html');
+    const link = body.querySelector('.open-full-tab');
+    expect(link.target).toBe('_blank');
+    expect(link.getAttribute('href')).toBe(link.hash);
+
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    try {
+      const view = frame.contentWindow;
+      const style = view.document.createElement('style');
+      style.textContent = fs.readFileSync(path.join(root, 'css/custom.css'), 'utf8');
+      view.document.head.append(style);
+      const layout = (hash) => {
+        view.location.hash = hash;
+        view.document.body.replaceWith(body.cloneNode(true));
+        const css = (selector) => view.getComputedStyle(view.document.querySelector(selector));
+        return { width: css('#tabs').width, hidden: css('.open-full-tab').display === 'none' };
+      };
+      expect(layout('')).toEqual({ width: '770px', hidden: false });
+      expect(layout(link.hash)).toEqual({ width: '100%', hidden: true });
+    } finally {
+      frame.remove();
+    }
+  });
+
   it('references background scripts that exist on disk', () => {
     const background = manifest.background || {};
     expect(background.scripts).toBeUndefined();

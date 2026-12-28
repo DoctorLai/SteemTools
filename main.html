@@ -2,7 +2,8 @@
 <html>
   <head>
     <meta charset="UTF-8"/>
-    <title>SteemIt Tools</title>
+    <title>Steem Tools</title>
+    <link rel="icon" href="images/icon-32.png" />
     <meta name="author" content="@justyy">
     <script src="js/MD5.js"></script>
     <script src="js/jquery-3.2.1.min.js"></script>
@@ -28,8 +29,12 @@
       .banner { height: 75px; } 
     </style>    
   </head>
-  <body>
+  <body id="full-tab">
     <div id="tabs" class='ext-window'>
+      <a class="btn btn-default btn-sm open-full-tab" href="#full-tab" target="_blank"
+         rel="noopener noreferrer" title="Open Steem Tools in a new browser tab">
+        <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> Full Tab
+      </a>
       <ul>
         <li><a href="#tabs-general">General</a></li>
         <li><a href="#tabs-profile">Data</a></li>
