@@ -69,6 +69,8 @@ console, a multi-send wallet and more.
 
 ## Features
 
+- **Full Tab** — use the button at the top right of the popup to open all the tools
+  in a full-width Chrome tab. The current tool stays selected.
 - **Blockchain information** — head block, hardfork version, feed/market price and more.
 - **Account insights** — voting power & HF20 voting mana with a "full in" estimate,
   reputation, estimated account value and curation stats.
@@ -96,7 +98,8 @@ console, a multi-send wallet and more.
 
 ## Screenshots
 
-![General](images/general.jpg)
+<img src="docs/popup.png" alt="General tab with the Full Tab button at the top right" width="770" />
+
 ![Account data](images/data.jpg)
 ![Delegate](images/delegate.jpg)
 

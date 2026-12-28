@@ -128,8 +128,13 @@
       <ol>
         <li>In <b>Your SteemId ID</b>, type your Steem account name without the @.</li>
         <li>To watch other accounts too, list them in <b>Additional ID's</b>, one per line.</li>
-        <li>Click <b>Save</b>, then close the popup and open it again.</li>
+        <li>Click <b>Save</b>, then reopen the popup or reload the browser tab.</li>
       </ol>
+      <p>
+        For more room, click <b>Full Tab</b> at the top right of the popup. The current tool opens
+        in a new Chrome tab that uses the full width of the window. You can switch tools there.
+        Saved settings carry over, but unsaved edits do not.
+      </p>
       <p>
         Leave <b>Private Posting Key or Active Key</b> empty unless you want to
         <a href="#wallet">send STEEM or SBD</a>.
@@ -146,7 +151,7 @@
           src="popup.png"
           width="770"
           height="610"
-          alt="The General tab of the popup, with the voting power, reputation and value of four accounts and the status of the Steem node"
+          alt="The General tab shows four accounts and the Steem node status. The Full Tab button is at the top right."
         />
       </p>
       <p>
@@ -193,8 +198,8 @@
       </ul>
       <p>
         To use another node, clear the <b>Nodes</b> box in the <b>Setting</b> tab, choose one from
-        the list, and click <b>Save</b>. When you open the popup again, the <b>General</b> tab
-        should say <b>Status: OK</b>.
+        the list, and click <b>Save</b>. Reopen the popup or reload the browser tab, then check for
+        <b>Status: OK</b> under <b>General</b>.
       </p>
       <p>
         The <b>Witness Lookup</b> tab lists the top active witnesses, the accounts that produce
@@ -220,12 +225,12 @@
       <ol>
         <li>
           In the <b>Setting</b> tab, type your active key in
-          <b>Private Posting Key or Active Key</b>. The popup uses it on your computer to sign the
-          transfers, and forgets it when it closes. If you tick <b>Save Key</b>, Chrome stores it
-          and may sync it to your other devices.
+          <b>Private Posting Key or Active Key</b>. The extension signs transfers on your computer
+          and forgets the key when you close the popup or browser tab. If you tick <b>Save Key</b>,
+          Chrome stores it and may sync it to your other devices.
         </li>
         <li>
-          Without closing the popup, open the <b>Wallet</b> tab. Type the amount that each account
+          In the same popup or browser tab, open <b>Wallet</b>. Type the amount that each account
           gets, choose SBD or STEEM, and list the accounts, one per line.
         </li>
         <li>
@@ -241,7 +246,7 @@
       <ul>
         <li>
           <b>Your accounts don't appear in the General tab.</b> Click <b>Save</b> in the
-          <b>Setting</b> tab, then close the popup and open it again.
+          <b>Setting</b> tab, then reopen the popup or reload the browser tab.
         </li>
         <li>
           <b>A tab says that a server is offline.</b> Downvoters, Your Downvotes, Witness Lookup,
@@ -273,7 +278,11 @@
             <b>添加账户。</b>点击扩展图标，打开 <b>Setting</b> 标签页，在
             <b>Your SteemId ID</b> 中填写您的 Steem 账户名，不带 @。想同时查看其他账户，可以在
             <b>Additional ID's</b> 中填写，每行一个。点击
-            <b>Save</b>，然后关闭弹出窗口，再重新打开。
+            <b>Save</b>，然后重新打开弹出窗口或刷新浏览器标签页。
+          </li>
+          <li>
+            <b>全宽显示。</b>点击弹出窗口右上角的 <b>Full Tab</b>，即可在新的 Chrome
+            标签页中以全宽打开当前工具，也可以切换到其他工具。新标签页只会读取已保存的设置。
           </li>
           <li>
             <b>查看账户。</b><b>General</b> 显示每个账户的投票能量、恢复到 100%
@@ -298,7 +307,7 @@
             steem.js 代码。
           </li>
           <li>
-            <b>批量转账。</b>在 <b>Setting</b> 中填写 active key，不要关闭弹出窗口，打开
+            <b>批量转账。</b>在 <b>Setting</b> 中填写 active key，在同一弹出窗口或浏览器标签页中打开
             <b>Wallet</b>，填写每个账户收到的金额，再填写收款账户，每行一个。备注是公开的，其中的
             <code>[username]</code> 会换成收款账户名。点击 <b>Send</b>，核对后确认。转账无法撤销。
           </li>

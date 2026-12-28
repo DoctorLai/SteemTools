@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **Full Tab** opens Steem Tools in a full-width Chrome tab with the current tool selected.
+
+### Fixed
+
+- If Chrome cannot save settings, the extension reports the error instead of saying they were saved.
+
 ## [1.1.1] - 2026-12-28
 
 ### Added

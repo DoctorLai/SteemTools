@@ -615,8 +615,13 @@ const saveSettings = (msg = true) => {
       steemtools: settings,
     },
     function () {
-      if (msg) {
-        alert('Settings Saved (Required: Reload Extension)');
+      const error = chrome.runtime.lastError;
+      if (error) {
+        const message = 'Could not save settings: ' + error.message;
+        logit($('textarea#about'), message);
+        if (msg) alert(message);
+      } else if (msg) {
+        alert('Settings saved. Reopen the popup or reload the Full Tab page to apply changes.');
       }
     }
   );

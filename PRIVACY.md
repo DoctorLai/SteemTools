@@ -12,7 +12,7 @@ and may show Google AdSense ads. The extension itself uses neither.
 ## What the extension stores
 
 Steem Tools stores your preferences using Chrome's `storage.sync` API so they are
-available whenever you open the popup. This may include:
+available in both the popup and Full Tab mode. This may include:
 
 - Your Steem account id and any additional ids you add to the _General_ tab.
 - Your selected API server and node URLs.
