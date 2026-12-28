@@ -376,7 +376,8 @@ const handleAccountWitness = () => {
           'https://' + server + '/api/steemit/account/witness/?cached&id=' + id + '&hash=' + hash,
         cache: false,
         success: function (response) {
-          let result = response;
+          // The API wraps the list in `data`, and calls the name of a witness `owner`.
+          let result = response?.data ?? response;
           if (result && result.length > 0) {
             let s =
               '<h4><B>' +
@@ -386,10 +387,11 @@ const handleAccountWitness = () => {
               '">View Complete Data</a></h4>';
             s += '<table id="dvlist_witness2" class="sortable">';
             s +=
-              '<thead><tr><th>Witness</th><th>Status</th><th>Votes (MV)</th><th>Votes Count</th><th>Total Produced</th><th>Miss Rate %</th><th>Missed</th><th>Last Block</th></tr></thead><tbody>';
+              '<thead><tr><th>Witness</th><th>Status</th><th>Votes (MV)</th><th>Missed</th><th>Last Block</th></tr></thead><tbody>';
             for (let i = 0; i < result.length; i++) {
+              let name = result[i]['owner'] ?? result[i]['name'];
               s += '<tr>';
-              s += '<td>' + getSteemUrl(result[i]['name']) + ' <BR/>(';
+              s += '<td>' + getSteemUrl(name) + ' <BR/>(';
               s +=
                 '<a rel="nofollow noopener noreferrer" target=_blank href="' +
                 escapeHtml(safeExternalUrl(result[i]['url'])) +
@@ -398,7 +400,7 @@ const handleAccountWitness = () => {
               if (result[i]['signing_key'].includes('1111111111')) {
                 status =
                   "<font color='red'>No</font><BR/><a target=_blank rel='nofollow noopener noreferrer' href='https://steemlogin.com/sign/account_witness_vote?approve=0&witness=" +
-                  encodeURIComponent(result[i]['name']).replace(/'/g, '%27') +
+                  encodeURIComponent(name).replace(/'/g, '%27') +
                   "'><font color=red><B>Unvote</B></font></a>";
               }
               s +=
@@ -410,9 +412,6 @@ const handleAccountWitness = () => {
                 escapeHtml(String(result[i]['signing_key'])) +
                 '">Signing Key</a>)</td>';
               s += '<td>' + Math.round(result[i]['votes'] / 1000000000000) + '</td>';
-              s += '<td>' + result[i]['votes_count'] + '</td>';
-              s += '<td>' + result[i]['total'] + '</td>';
-              s += '<td>' + result[i]['miss_rate'].toFixed(2) + '</td>';
               s += '<td>' + result[i]['total_missed'] + '</td>';
               s += '<td>' + result[i]['last_aslot'] + '</td>';
               s += '</tr>';
