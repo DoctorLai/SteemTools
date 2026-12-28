@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Delegations and witness unvotes open SteemLogin instead of SteemConnect. SteemConnect
   has closed and its address now leads to an unrelated site, so do not enter a key there.
+- Text from Steem nodes, witness links and the Steem-JS console is shown as text. HTML in it
+  used to become part of the popup, so it could show a fake form that asks for your key.
+- The Steem-JS console runs only code that the popup sends.
 
 ## [1.1.0] - 2026-07-14
 

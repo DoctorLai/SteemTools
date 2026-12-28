@@ -114,7 +114,7 @@ function getVP(id, dom, server) {
       total_vp = Math.min(100, total_vp);
       // get the Steem Blockchain HF20 Voting Mana Update
       let mana = response[0].voting_manabar;
-      let s = '<BR/>Mana: ' + mana.current_mana;
+      let s = '<BR/>Mana: ' + escapeHtml(mana.current_mana);
       let total_mana = mana.current_mana / (total_vp / 100);
       s += ' / ' + total_mana.toFixed(0);
       // last mana update time (how many seconds ago)
@@ -331,19 +331,19 @@ function getNodeInfo(server, dom) {
       let s = '<ul>';
       s += '<li><B>Node: </B>' + server + '</li>';
       if (result['status'] !== undefined) {
-        s += '<li><B>Status: </B>' + result['status'] + '</li>';
-        s += '<li><B>Timestamp: </B>' + result['datetime'] + '</li>';
+        s += '<li><B>Status: </B>' + escapeHtml(result['status']) + '</li>';
+        s += '<li><B>Timestamp: </B>' + escapeHtml(result['datetime']) + '</li>';
         let dt = new Date();
         let cur = new Date(result['datetime'].replace('T', ' '));
         let seconds = dt.getTime() - cur.getTime();
         seconds = Math.abs(seconds) / 1000;
         s += '<li><B>Gap: </B>' + seconds + ' seconds</li>';
-        s += '<li><B>Commit: </B>' + result['source_commit'] + '</li>';
-        s += '<li><B>Docker: </B>' + result['docker_tag'] + '</li>';
+        s += '<li><B>Commit: </B>' + escapeHtml(result['source_commit']) + '</li>';
+        s += '<li><B>Docker: </B>' + escapeHtml(result['docker_tag']) + '</li>';
       } else {
         s += '<h5>Raw Header</h5>';
         s += '<pre>';
-        s += result;
+        s += escapeHtml(result);
         s += '</pre>';
       }
       s += '</ul>';
@@ -952,9 +952,9 @@ document.addEventListener(
               s += addKeyValue(result, 'running_version');
               s +=
                 "<tr><td>witness_post</td><td><a target=_blank href='" +
-                result[0]['url'] +
+                escapeHtml(safeExternalUrl(result[0]['url'])) +
                 "'>" +
-                result[0]['url'] +
+                escapeHtml(result[0]['url']) +
                 '</a></td></tr>';
               s += addKeyValue(result, 'votes');
               s += addKeyValue(result, 'votes_count');
@@ -1237,7 +1237,7 @@ document.addEventListener(
     let steemjsSandbox = document.getElementById('steemjs-sandbox');
     let steemjsSandboxWindow = steemjsSandbox && steemjsSandbox.contentWindow;
     const appendConsoleLog = (msg) => {
-      $('div#consolelog').append(msg + '<BR/>');
+      $('div#consolelog').append(escapeHtml(msg) + '<BR/>');
     };
     window.addEventListener('message', function (event) {
       if (event.source !== steemjsSandboxWindow) {
@@ -1343,7 +1343,7 @@ document.addEventListener(
           .then(function (delta) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               'Ping time was <font color=green>' +
               String(delta) +
@@ -1353,11 +1353,11 @@ document.addEventListener(
           .catch(function (err) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               '<font color=red>' +
               'Time-out: ' +
-              err +
+              escapeHtml(err) +
               '</font><BR/>';
             $('div#ping_result').append(msg);
           });
@@ -1374,7 +1374,7 @@ document.addEventListener(
           .then(function (delta) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               'Ping time was <font color=green>' +
               String(delta) +
@@ -1384,11 +1384,11 @@ document.addEventListener(
           .catch(function (err) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               '<font color=red>' +
               'Time-out: ' +
-              err +
+              escapeHtml(err) +
               '</font><BR/>';
             $('div#ping_server_result').append(msg);
           });

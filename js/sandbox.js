@@ -50,7 +50,8 @@ const initSandbox = () => {
   console.warn = log;
   window.addEventListener('message', function (event) {
     const data = event.data || {};
-    if (data.type !== 'steemtools:run-js') {
+    // Only the popup may run code, not a page or a frame that the code has opened.
+    if (event.source !== window.parent || data.type !== 'steemtools:run-js') {
       return;
     }
     runCode(data.code);
