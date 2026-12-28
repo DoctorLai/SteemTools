@@ -37,14 +37,30 @@ describe('formatLogArgs', () => {
 });
 
 describe('sandbox page', () => {
-  it('points steem.js at an HTTPS node, because its default server no longer exists', () => {
-    const source = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'sandbox.js'), 'utf8');
-    const setOptions = jest.fn();
+  const source = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'sandbox.js'), 'utf8');
+  const popup = { postMessage: jest.fn() };
+  const setOptions = jest.fn();
+  let onMessage;
+
+  beforeAll(() => {
     vm.runInNewContext(source, {
-      window: { addEventListener: jest.fn() },
+      window: { parent: popup, addEventListener: (type, handler) => (onMessage = handler) },
       console: {},
       steem: { api: { setOptions } },
     });
+  });
+
+  it('points steem.js at an HTTPS node, because its default server no longer exists', () => {
     expect(setOptions).toHaveBeenCalledWith({ url: 'https://api.steemit.com' });
+  });
+
+  it('runs code from the popup, and ignores every other sender', () => {
+    const data = { type: 'steemtools:run-js', code: '1 + 1' };
+    onMessage({ source: { postMessage: jest.fn() }, data });
+    expect(popup.postMessage).not.toHaveBeenCalled();
+
+    onMessage({ source: popup, data });
+    const reply = { type: 'steemtools:sandbox-log', message: '2' };
+    expect(popup.postMessage).toHaveBeenCalledWith(reply, '*');
   });
 });

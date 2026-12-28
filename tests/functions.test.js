@@ -167,6 +167,11 @@ describe('escapeHtml', () => {
       '&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#039;s&lt;/a&gt;'
     );
   });
+
+  it('accepts values that are not strings, such as fields missing from an API reply', () => {
+    expect(escapeHtml(5)).toBe('5');
+    expect(escapeHtml(undefined)).toBe('undefined');
+  });
 });
 
 describe('isNumeric', () => {

@@ -114,7 +114,7 @@ function getVP(id, dom, server) {
       total_vp = Math.min(100, total_vp);
       // get the Steem Blockchain HF20 Voting Mana Update
       let mana = response[0].voting_manabar;
-      let s = '<BR/>Mana: ' + mana.current_mana;
+      let s = '<BR/>Mana: ' + escapeHtml(mana.current_mana);
       let total_mana = mana.current_mana / (total_vp / 100);
       s += ' / ' + total_mana.toFixed(0);
       // last mana update time (how many seconds ago)
@@ -244,9 +244,9 @@ const getYourDownvotes = () => {
               s +=
                 '<td>' +
                 getSteemUrl(result[i]['author']) +
-                '<BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                '<BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                 result[i]['author'] +
-                '/level.png"></td>';
+                '/avatar/small"></td>';
               s +=
                 '<td>' +
                 '<a target=_blank rel=nofollow href="https://steemit.com/@' +
@@ -298,12 +298,7 @@ function getServerInfo(server, dom) {
     success: function (result) {
       let s = '<ul>';
       s += '<li><B>Server: </B>' + server + '</li>';
-      s +=
-        "<li><B>SteemSQL Block Number: </B><a target=_blank href='https://steemdb.com/block/" +
-        result['block_num'] +
-        "'>" +
-        result['block_num'] +
-        '</a></li>';
+      s += '<li><B>SteemSQL Block Number: </B>' + result['block_num'] + '</li>';
       s += '<li><B>Timestamp: </B>' + result['timestamp'] + '</li>';
       s += '<li><B>Gap: </B>' + result['seconds'] + ' seconds</li>';
       s += '</ul>';
@@ -331,19 +326,19 @@ function getNodeInfo(server, dom) {
       let s = '<ul>';
       s += '<li><B>Node: </B>' + server + '</li>';
       if (result['status'] !== undefined) {
-        s += '<li><B>Status: </B>' + result['status'] + '</li>';
-        s += '<li><B>Timestamp: </B>' + result['datetime'] + '</li>';
+        s += '<li><B>Status: </B>' + escapeHtml(result['status']) + '</li>';
+        s += '<li><B>Timestamp: </B>' + escapeHtml(result['datetime']) + '</li>';
         let dt = new Date();
         let cur = new Date(result['datetime'].replace('T', ' '));
         let seconds = dt.getTime() - cur.getTime();
         seconds = Math.abs(seconds) / 1000;
         s += '<li><B>Gap: </B>' + seconds + ' seconds</li>';
-        s += '<li><B>Commit: </B>' + result['source_commit'] + '</li>';
-        s += '<li><B>Docker: </B>' + result['docker_tag'] + '</li>';
+        s += '<li><B>Commit: </B>' + escapeHtml(result['source_commit']) + '</li>';
+        s += '<li><B>Docker: </B>' + escapeHtml(result['docker_tag']) + '</li>';
       } else {
         s += '<h5>Raw Header</h5>';
         s += '<pre>';
-        s += result;
+        s += escapeHtml(result);
         s += '</pre>';
       }
       s += '</ul>';
@@ -873,9 +868,9 @@ document.addEventListener(
                 s +=
                   '<td>' +
                   getSteemUrl(result[i]['voter']) +
-                  '<BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '<BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['voter'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s +=
                   '<td>' +
                   '<a target=_blank rel=nofollow href="https://steemit.com/@' +
@@ -952,9 +947,9 @@ document.addEventListener(
               s += addKeyValue(result, 'running_version');
               s +=
                 "<tr><td>witness_post</td><td><a target=_blank href='" +
-                result[0]['url'] +
+                escapeHtml(safeExternalUrl(result[0]['url'])) +
                 "'>" +
-                result[0]['url'] +
+                escapeHtml(result[0]['url']) +
                 '</a></td></tr>';
               s += addKeyValue(result, 'votes');
               s += addKeyValue(result, 'votes_count');
@@ -1022,25 +1017,17 @@ document.addEventListener(
               for (var i = 0; i < result.length; i++) {
                 s += '<tr>';
                 s += '<td>' + result[i]['block_num'] + '</td>';
-                var x = encodeURIComponent(
-                  'https://steemit.com/@' + id + '/' + result[i]['permlink']
-                );
                 var y = restore(result[i]['permlink']);
-                s +=
-                  '<td><a target=_blank rel=nofollow href="https://phist.steemdata.com/history?identifier=' +
-                  x +
-                  '">' +
-                  result[i]['permlink'] +
-                  '</a></td>';
+                s += '<td>' + result[i]['permlink'] + '</td>';
                 s += '<td><a target=_blank rel=nofollow href="' + y + '">' + 'Post' + '</a></td>';
                 s +=
                   '<td><a target=_blank rel=nofollow href="https://steemit.com/@' +
                   result[i]['witness'] +
                   '">@' +
                   result[i]['witness'] +
-                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['witness'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s += '<td>' + result[i]['time'] + '</td>';
                 s += '</tr>';
               }
@@ -1117,9 +1104,9 @@ document.addEventListener(
                   result[i]['delegator'] +
                   '">@' +
                   result[i]['delegator'] +
-                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['delegator'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s += '<td>' + result[i]['sp'].toFixed(2) + '</td>';
                 s += '<td>' + vests.toFixed(2) + '</td>';
                 s += '<td>' + result[i]['time'] + '</td>';
@@ -1192,9 +1179,9 @@ document.addEventListener(
                   result[i]['delegatee'] +
                   '">@' +
                   result[i]['delegatee'] +
-                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitboard.com/@' +
+                  '</a><BR/><img style="width:75px;height:75px" src="https://steemitimages.com/u/' +
                   result[i]['delegatee'] +
-                  '/level.png"></td>';
+                  '/avatar/small"></td>';
                 s += '<td>' + result[i]['sp'].toFixed(2) + '</td>';
                 s += '<td>' + result[i]['vests'].toFixed(2) + '</td>';
                 s += '<td>' + result[i]['time'] + '</td>';
@@ -1237,7 +1224,7 @@ document.addEventListener(
     let steemjsSandbox = document.getElementById('steemjs-sandbox');
     let steemjsSandboxWindow = steemjsSandbox && steemjsSandbox.contentWindow;
     const appendConsoleLog = (msg) => {
-      $('div#consolelog').append(msg + '<BR/>');
+      $('div#consolelog').append(escapeHtml(msg) + '<BR/>');
     };
     window.addEventListener('message', function (event) {
       if (event.source !== steemjsSandboxWindow) {
@@ -1343,7 +1330,7 @@ document.addEventListener(
           .then(function (delta) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               'Ping time was <font color=green>' +
               String(delta) +
@@ -1353,11 +1340,11 @@ document.addEventListener(
           .catch(function (err) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               '<font color=red>' +
               'Time-out: ' +
-              err +
+              escapeHtml(err) +
               '</font><BR/>';
             $('div#ping_result').append(msg);
           });
@@ -1374,7 +1361,7 @@ document.addEventListener(
           .then(function (delta) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               'Ping time was <font color=green>' +
               String(delta) +
@@ -1384,11 +1371,11 @@ document.addEventListener(
           .catch(function (err) {
             let msg =
               '<i><font color=white>' +
-              node +
+              escapeHtml(node) +
               '</font></i>: ' +
               '<font color=red>' +
               'Time-out: ' +
-              err +
+              escapeHtml(err) +
               '</font><BR/>';
             $('div#ping_server_result').append(msg);
           });

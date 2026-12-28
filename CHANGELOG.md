@@ -23,11 +23,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   server of steem.js, which no longer exists. It now uses `https://api.steemit.com`.
 - The extension's icons no longer contain an invalid PNG chunk, which makes the Chrome
   Web Store reject the package.
+- The node list no longer offers two nodes that no longer exist.
 
 ### Security
 
 - Delegations and witness unvotes open SteemLogin instead of SteemConnect. SteemConnect
   has closed and its address now leads to an unrelated site, so do not enter a key there.
+- Text from Steem nodes, witness links and the Steem-JS console is shown as text. HTML in it
+  used to become part of the popup, so it could show a fake form that asks for your key.
+- The Steem-JS console runs only code that the popup sends.
+- The extension no longer uses sites that have closed and whose addresses now belong to
+  someone else: the node `steem.61bts.com`, links to `steemdb.com` and `steemdata.com`, and
+  pictures from `steemitboard.com`. Account pictures now come from `steemitimages.com`.
+- The popup uses jQuery UI 1.14.2, with only the tabs widget, instead of 1.12.1, which has
+  published XSS vulnerabilities. Nothing in the extension could trigger them.
+- The extension no longer includes Bootstrap's JavaScript, which the popup did not use.
 
 ## [1.1.0] - 2026-07-14
 
