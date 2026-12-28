@@ -1,5 +1,8 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
 const { formatLogPart, formatLogArgs } = require('../js/sandbox.js');
 
 describe('formatLogPart', () => {
@@ -30,5 +33,18 @@ describe('formatLogArgs', () => {
 
   it('returns an empty string for no arguments', () => {
     expect(formatLogArgs([])).toBe('');
+  });
+});
+
+describe('sandbox page', () => {
+  it('points steem.js at an HTTPS node, because its default server no longer exists', () => {
+    const source = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'sandbox.js'), 'utf8');
+    const setOptions = jest.fn();
+    vm.runInNewContext(source, {
+      window: { addEventListener: jest.fn() },
+      console: {},
+      steem: { api: { setOptions } },
+    });
+    expect(setOptions).toHaveBeenCalledWith({ url: 'https://api.steemit.com' });
   });
 });

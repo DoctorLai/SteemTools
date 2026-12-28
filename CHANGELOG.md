@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The Delegators tab shows its results instead of loading forever. The API returns one
+  of the fields under a different name than the tab expected.
+- The Steem-JS console can read the blockchain again. Since 1.0.0 it used the default
+  server of steem.js, which no longer exists. It now uses `https://api.steemit.com`.
+- The extension's icons no longer contain an invalid PNG chunk, which makes the Chrome
+  Web Store reject the package.
+
 ### Security
 
 - Delegations and witness unvotes open SteemLogin instead of SteemConnect. SteemConnect

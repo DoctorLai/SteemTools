@@ -41,6 +41,12 @@ describe('manifest.json', () => {
     }
   });
 
+  it('has icons without the bKGD chunk that the Web Store rejects when it is malformed', () => {
+    for (const iconPath of Object.values(manifest.icons)) {
+      expect(fs.readFileSync(path.join(root, iconPath)).includes('bKGD')).toBe(false);
+    }
+  });
+
   it('points the extension action at an existing popup and icon', () => {
     expect(manifest.browser_action).toBeUndefined();
     const action = manifest.action;

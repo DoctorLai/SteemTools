@@ -1108,8 +1108,10 @@ document.addEventListener(
               let total_sp = 0;
               let total_vest = 0;
               for (let i = 0; i < result.length; i++) {
+                // The API names this field `vesting` here, but `vests` for delegatees.
+                let vests = result[i]['vests'] ?? result[i]['vesting'];
                 total_sp += result[i]['sp'];
-                total_vest += result[i]['vests'];
+                total_vest += vests;
                 s += '<tr>';
                 s +=
                   '<td><a target=_blank rel=nofollow href="https://steemit.com/@' +
@@ -1120,7 +1122,7 @@ document.addEventListener(
                   result[i]['delegator'] +
                   '/level.png"></td>';
                 s += '<td>' + result[i]['sp'].toFixed(2) + '</td>';
-                s += '<td>' + result[i]['vests'].toFixed(2) + '</td>';
+                s += '<td>' + vests.toFixed(2) + '</td>';
                 s += '<td>' + result[i]['time'] + '</td>';
                 s += '</tr>';
               }
