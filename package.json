@@ -32,6 +32,7 @@
     "check": "npm run lint && npm run format:check && npm run test:coverage",
     "gen:version": "node scripts/gen-version.js",
     "build": "node scripts/build.js",
+    "build:site": "node scripts/build-site.js",
     "prebuild": "npm run test:coverage"
   },
   "devDependencies": {
@@ -42,6 +43,10 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "glob": "^15.0.17",
+    "minimatch": "^11.0.28"
   },
   "engines": {
     "node": ">=20"

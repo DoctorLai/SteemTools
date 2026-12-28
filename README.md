@@ -13,9 +13,11 @@ console, a multi-send wallet and more.
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-blue.svg)](manifest.json)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/SteemTools)
-
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/SteemTools.svg)](LICENSE)
+
+<details>
+<summary>Repository activity and languages</summary>
+
 [![Last commit](https://img.shields.io/github/last-commit/DoctorLai/SteemTools.svg)](https://github.com/DoctorLai/SteemTools/commits)
 [![Commit activity](https://img.shields.io/github/commit-activity/m/DoctorLai/SteemTools.svg)](https://github.com/DoctorLai/SteemTools/commits)
 [![Repo size](https://img.shields.io/github/repo-size/DoctorLai/SteemTools.svg)](https://github.com/DoctorLai/SteemTools)
@@ -27,10 +29,14 @@ console, a multi-send wallet and more.
 [![Forks](https://img.shields.io/github/forks/DoctorLai/SteemTools.svg)](https://github.com/DoctorLai/SteemTools/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/SteemTools)](https://github.com/DoctorLai/SteemTools/watchers)
 
+</details>
+
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/emjfpeecopppojbhkigjjmcahbfahhbn?label=web%20store)](https://chrome.google.com/webstore/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn)
 [![Users](https://img.shields.io/chrome-web-store/users/emjfpeecopppojbhkigjjmcahbfahhbn?label=users)](https://chrome.google.com/webstore/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn)
 [![Rating](https://img.shields.io/chrome-web-store/rating/emjfpeecopppojbhkigjjmcahbfahhbn?label=rating)](https://chrome.google.com/webstore/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn)
 [![Privacy](https://img.shields.io/badge/privacy-policy-blue.svg)](PRIVACY.md)
+
+[Tutorial](https://doctorlai.github.io/SteemTools/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/SteemTools)
 
 </div>
 
@@ -68,7 +74,7 @@ console, a multi-send wallet and more.
   reputation, estimated account value and curation stats.
 - **Watch your friends** — pin extra account ids to see their VP, reputation and value
   at a glance.
-- **Delegations** — delegate Steem Power via SteemConnect and look up any account's
+- **Delegations** — delegate Steem Power via SteemLogin and look up any account's
   **delegators** and **delegatees**.
 - **Downvotes** — see who downvoted you, and review the downvotes you have cast.
 - **Witnesses** — witness lookup, the top active witnesses, and the witnesses you vote
@@ -81,8 +87,7 @@ console, a multi-send wallet and more.
 - **Multi-send wallet** — send SBD/STEEM to many recipients at once, with a
   `[username]` memo template.
 - **Node & API tools** — server/node status and ping tests for Steem RPC nodes.
-- **Front-end switcher** — a right-click context menu to jump between Steem front-ends
-  (steemit.com, busy.org, steemd.com, steemdb.com, steemhunt.com, …).
+- **Front-end switcher** — a right-click context menu to open steemit.com from any page.
 - **Resteems inline** — shows the list of resteems directly on supported Steem post
   pages.
 - **Localised** — Chrome Web Store listing translated into 25+ languages (English,
@@ -139,12 +144,19 @@ npm run build
 | `npm run check`         | Lint + format check + tested coverage (the CI gate) |
 | `npm run gen:version`   | Regenerate `js/version.js` build metadata           |
 | `npm run build`         | Produce a Web Store-ready zip in `dist/`            |
+| `npm run build:site`    | Build the tutorial site into `dist/site/`           |
 
 Unit tests live in `tests/` and cover the pure helpers in `js/functions.js`,
 `js/content.js`, `js/ping.js`, `js/context.js` and `js/sandbox.js`; the coverage
 threshold is enforced by `npm run test:coverage` (and in CI).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+
+### Tutorial site
+
+CI deploys the [tutorial](https://doctorlai.github.io/SteemTools/) in [`docs/`](docs)
+to GitHub Pages from `main`. To turn its ads on or off, or to change the AdSense
+client ID, edit [`docs/site.json`](docs/site.json).
 
 ## Project structure
 
@@ -157,6 +169,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
 ├── _locales/          # i18n message catalogues
 ├── css/               # custom + vendored styles
 ├── bs/                # Bootstrap (vendored)
+├── docs/              # tutorial site (GitHub Pages)
 ├── images/            # icons, banners and screenshots
 ├── js/
 │   ├── functions.js   # pure helpers (unit-tested)
@@ -170,6 +183,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
 │   └── *.min.js …     # vendored libraries (jQuery, steem.js, Chart.js, …)
 ├── scripts/
 │   ├── build.js       # packages the extension into dist/*.zip
+│   ├── build-site.js  # builds the tutorial site into dist/site/
 │   ├── gen-version.js # writes js/version.js (version · date · commit)
 │   └── lang-badge.js  # writes the dynamic JavaScript-percentage badge
 └── tests/             # Jest unit tests
@@ -199,7 +213,8 @@ The background logic runs as a **service worker** (`js/background.js`, which
 
 Steem Tools does not use analytics or trackers. Your private keys are only ever used
 locally in your browser to sign transactions and are stored **only** if you explicitly
-choose _Save Key_. See the full [Privacy Policy](PRIVACY.md).
+choose _Save Key_. The separate tutorial site uses Google Analytics and may show Google
+AdSense ads. See the full [Privacy Policy](PRIVACY.md).
 
 ## Contributing
 

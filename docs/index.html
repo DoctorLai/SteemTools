@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steem Tools tutorial: a Chrome extension for Steem users</title>
+    <meta
+      name="description"
+      content="Check any Steem account's voting power, reputation and delegations, and send STEEM or SBD to many accounts. How to install and use Steem Tools in Chrome."
+    />
+    <meta
+      name="keywords"
+      content="Steem Tools, Steem, Steemit, Chrome extension, Steem voting power, Steem Power delegation, Steem delegators, Steem reputation calculator, Steem witnesses, steem.js, Steem wallet, STEEM, SBD, Steem 工具, Steem 插件, 代理 SP, Steem 见证人"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/SteemTools/" />
+    <link rel="icon" href="icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Steem Tools tutorial: a Chrome extension for Steem users" />
+    <meta
+      property="og:description"
+      content="Check any Steem account's voting power, reputation and delegations, and send STEEM or SBD to many accounts. How to install and use Steem Tools in Chrome."
+    />
+    <meta property="og:url" content="https://doctorlai.github.io/SteemTools/" />
+    <meta property="og:image" content="https://doctorlai.github.io/SteemTools/popup.png" />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #8ab4f8;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      code {
+        overflow-wrap: break-word;
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        font-size: 0.875rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      img {
+        border: 1px solid var(--border);
+        border-radius: 0.35rem;
+        box-sizing: border-box;
+        height: auto;
+        max-width: 100%;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Steem Tools tutorial</h1>
+      <p>
+        Steem Tools is a Chrome extension for people who use Steem, the blockchain behind
+        <a href="https://steemit.com/">Steemit</a>. It shows any account's voting power, reputation
+        and delegations, runs steem.js code, and sends STEEM or SBD to several accounts at once.
+      </p>
+      <p>In this tutorial you install the extension, add your account, and use the main tabs.</p>
+      <p>
+        <a
+          href="https://chromewebstore.google.com/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn"
+          >Chrome Web Store</a
+        >
+        · <a href="https://github.com/DoctorLai/SteemTools">Source code</a> ·
+        <a href="#zh-cn" lang="zh-CN">中文说明</a>
+      </p>
+    </header>
+    <main>
+      <h2 id="install">1. Install the extension</h2>
+      <p>
+        Open the extension in the
+        <a
+          href="https://chromewebstore.google.com/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn"
+          >Chrome Web Store</a
+        >
+        and click <b>Add to Chrome</b>. To keep its icon in the toolbar, click the puzzle-piece
+        icon, then the pin next to <b>Steem Tools</b>.
+      </p>
+      <p>To run it from the source code instead, download the code with Git:</p>
+      <pre tabindex="0"><code>git clone https://github.com/DoctorLai/SteemTools.git</code></pre>
+      <p>
+        Then open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click
+        <b>Load unpacked</b>, and select the <code>SteemTools</code> folder.
+      </p>
+
+      <h2>2. Add your account</h2>
+      <p>Click the extension's icon and open the <b>Setting</b> tab:</p>
+      <ol>
+        <li>In <b>Your SteemId ID</b>, type your Steem account name without the @.</li>
+        <li>To watch other accounts too, list them in <b>Additional ID's</b>, one per line.</li>
+        <li>Click <b>Save</b>, then close the popup and open it again.</li>
+      </ol>
+      <p>
+        Leave <b>Private Posting Key or Active Key</b> empty unless you want to
+        <a href="#wallet">send STEEM or SBD</a>.
+      </p>
+
+      <h2>3. Check voting power and reputation</h2>
+      <p>
+        The <b>General</b> tab shows each account's voting power, when it will be full again, and
+        its reputation. Below them is the status of the node, the Steem server that the extension
+        gets its data from.
+      </p>
+      <p>
+        <img
+          src="popup.png"
+          width="786"
+          height="530"
+          alt="The General tab of the popup, with the voting power and reputation of four accounts and the status of the Steem node"
+        />
+      </p>
+      <p>
+        The <b>Data</b> tab shows the latest block, the price of STEEM, and other facts about the
+        blockchain.
+      </p>
+
+      <h2>4. See and change delegations</h2>
+      <p>
+        <b>Delegatees</b> lists the accounts that you delegate Steem Power (SP) to, and
+        <b>Delegators</b> lists the accounts that delegate SP to you. Click <b>Query</b> to load a
+        list, or type another account's name first. Click a column heading to sort the list.
+      </p>
+      <p>To delegate SP:</p>
+      <ol>
+        <li>
+          In the <b>Delegate</b> tab, fill in <b>The Delegatee</b>, which is the account that gets
+          the SP, and <b>Amount</b>. Then click <b>Delegate via SteemLogin.com</b>.
+        </li>
+        <li>
+          SteemLogin opens in a new tab. Check that its address starts with
+          <code>https://steemlogin.com/</code>, then confirm with your active key.
+        </li>
+      </ol>
+      <p>To stop a delegation, set the amount to zero. The SP comes back after five days.</p>
+
+      <h2>5. Look up accounts and witnesses</h2>
+      <p>The <b>Tools</b> tab works for any account:</p>
+      <ul>
+        <li>
+          <b>Account Profile Lookup</b> shows when an account was created and how much it holds.
+        </li>
+        <li>
+          <b>Reputation Calculator</b> turns the raw number from the blockchain into the usual
+          score. For example, 95832978796820 becomes 69.
+        </li>
+        <li><b>Basic Information</b> shows an account's voting power and reputation.</li>
+        <li>
+          <b>Steem Nodes Ping Tests</b> measures the time to each node. A node that is offline can
+          show a time too.
+        </li>
+      </ul>
+      <p>
+        To use another node, clear the <b>Nodes</b> box in the <b>Setting</b> tab, choose one from
+        the list, and click <b>Save</b>. When you open the popup again, the <b>General</b> tab
+        should say <b>Status: OK</b>.
+      </p>
+      <p>
+        The <b>Witness Lookup</b> tab lists the top active witnesses, the accounts that produce
+        Steem's blocks. In <b>Your Voted Witnesses</b>, click <b>Query</b> to list the ones that you
+        vote for. If a witness has stopped, its status is <b>No</b>, and <b>Unvote</b> opens
+        SteemLogin to remove your vote.
+      </p>
+
+      <h2>6. Run steem.js code</h2>
+      <p>
+        The <b>Steem-Js</b> tab runs JavaScript with the
+        <a href="https://github.com/steemit/steem-js">steem.js</a> library. It starts with an
+        example that prints the reputation of two accounts. Click <b>Run</b> or press
+        <kbd>Alt+Enter</kbd> to run it, and press <kbd>Alt+Backspace</kbd> to clear the output.
+      </p>
+      <p>
+        To keep a copy of your code, click <b>Add</b>. To open it later, choose it from the list and
+        click <b>Load</b>. <b>Full Screen</b> opens the code in an online editor and puts it in the
+        web address, so don't include a key.
+      </p>
+
+      <h2 id="wallet">7. Send STEEM or SBD to several accounts</h2>
+      <ol>
+        <li>
+          In the <b>Setting</b> tab, type your active key in
+          <b>Private Posting Key or Active Key</b>. The popup uses it on your computer to sign the
+          transfers, and forgets it when it closes. If you tick <b>Save Key</b>, Chrome stores it
+          and may sync it to your other devices.
+        </li>
+        <li>
+          Without closing the popup, open the <b>Wallet</b> tab. Type the amount that each account
+          gets, choose SBD or STEEM, and list the accounts, one per line.
+        </li>
+        <li>
+          Add a memo if you like. Anyone can read it. <code>[username]</code> in the memo becomes
+          the name of each account.
+        </li>
+        <li>
+          Click <b>Send</b>, check the details, and click <b>OK</b>. You can't undo a transfer.
+        </li>
+      </ol>
+
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li>
+          <b>Your accounts don't appear in the General tab.</b> Click <b>Save</b> in the
+          <b>Setting</b> tab, then close the popup and open it again.
+        </li>
+        <li>
+          <b>A tab says that a server is offline.</b> Downvoters, Your Downvotes, Witness Lookup,
+          Deleted and Powerdown need data from a separate server, which isn't always available. Try
+          again later.
+        </li>
+        <li>
+          <b
+            >The Delegate button says SteemConnect, or Delegators, Your Voted Witnesses or the
+            Steem-Js example doesn't work.</b
+          >
+          You have version 1.1.0 from the Chrome Web Store. Update the extension, or
+          <a href="#install">run it from the source code</a>. Don't enter a key on steemconnect.com:
+          SteemConnect has closed, and its address now leads to an unrelated site.
+        </li>
+      </ul>
+
+      <section id="zh-cn" lang="zh-CN">
+        <h2>中文说明</h2>
+        <p>
+          Steem 工具（Steem Tools）是一个 Chrome 扩展，可以查看任意 Steem 账户的投票能量、声望和 SP
+          代理情况，运行 steem.js 代码，还可以一次向多个账户转账 STEEM 或 SBD。扩展的界面是英文的。
+        </p>
+        <ol>
+          <li>
+            <b>安装。</b>在
+            <a
+              href="https://chromewebstore.google.com/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn"
+              >Chrome 应用商店</a
+            >打开本扩展，点击<b>添加至 Chrome</b>。
+          </li>
+          <li>
+            <b>添加账户。</b>点击扩展图标，打开 <b>Setting</b> 标签页，在
+            <b>Your SteemId ID</b> 中填写您的 Steem 账户名，不带 @。想同时查看其他账户，可以在
+            <b>Additional ID's</b> 中填写，每行一个。点击
+            <b>Save</b>，然后关闭弹出窗口，再重新打开。
+          </li>
+          <li>
+            <b>查看账户。</b><b>General</b> 显示每个账户的投票能量、恢复到 100% 所需的时间和声望。<b
+              >Data</b
+            >
+            显示最新区块和 STEEM 价格等区块链信息。
+          </li>
+          <li>
+            <b>查看和更改代理。</b><b>Delegatees</b> 列出您把 SP 代理给了哪些账户，<b>Delegators</b>
+            列出哪些账户把 SP 代理给了您，点击 <b>Query</b> 开始查询。要代理 SP，请在
+            <b>Delegate</b> 中填写对方的账户名和数量，点击
+            <b>Delegate via SteemLogin.com</b>，确认新页面的网址以
+            <code>https://steemlogin.com/</code> 开头，再用 active key 确认。数量填 0
+            表示取消代理，SP 会在五天后返还。
+          </li>
+          <li>
+            <b>查询账户和见证人。</b
+            ><b>Tools</b> 可以查询任意账户、换算声望，以及测试各个节点的延迟。<b>Witness Lookup</b>
+            列出排名靠前的见证人，<b>Your Voted Witnesses</b> 列出您投票支持的见证人。
+          </li>
+          <li>
+            <b>运行代码。</b>在 <b>Steem-Js</b> 中点击 <b>Run</b> 或按 <kbd>Alt+Enter</kbd>，运行
+            steem.js 代码。
+          </li>
+          <li>
+            <b>批量转账。</b>在 <b>Setting</b> 中填写 active key，不要关闭弹出窗口，打开
+            <b>Wallet</b>，填写每个账户收到的金额，再填写收款账户，每行一个。备注是公开的，其中的
+            <code>[username]</code> 会换成收款账户名。点击 <b>Send</b>，核对后确认。转账无法撤销。
+          </li>
+        </ol>
+        <p>
+          如果 <b>Delegate</b> 中的按钮写的是 SteemConnect，说明您使用的是应用商店的 1.1.0
+          版，请更新扩展。不要在 steemconnect.com 输入密钥：SteemConnect
+          已经关闭，这个网址现在指向无关的网站。
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics, which sets cookies. The extension itself does not.
+        <a href="https://github.com/DoctorLai/SteemTools/blob/main/PRIVACY.md#tutorial-site"
+          >Privacy policy</a
+        >
+      </p>
+      <!-- AD NOTICE -->
+      <p>
+        This page may also show Google AdSense ads, which use cookies.
+        <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+      </p>
+      <!-- /AD NOTICE -->
+      <p>
+        <a href="https://github.com/DoctorLai/SteemTools/issues">Report a problem</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -43,6 +43,8 @@ const runCode = (code) => {
 
 /* istanbul ignore next -- wires up the sandbox frame; browser-only */
 const initSandbox = () => {
+  // steem.js defaults to wss://steemd.steemit.com, which no longer exists.
+  steem.api.setOptions({ url: 'https://api.steemit.com' });
   console.log = log;
   console.error = log;
   console.warn = log;

@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- A [tutorial site](https://doctorlai.github.io/SteemTools/) in English and Chinese,
+  which CI deploys to GitHub Pages. It uses Google Analytics and Google AdSense, and the
+  privacy policy now covers both. The extension itself still uses neither.
+
+### Fixed
+
+- The Delegators tab shows its results instead of loading forever. The API returns one
+  of the fields under a different name than the tab expected.
+- Your Voted Witnesses lists the witnesses again. The API changed its format and no longer
+  returns the vote count, the blocks produced or the miss rate, so those columns are gone.
+- The Steem-JS console can read the blockchain again. Since 1.0.0 it used the default
+  server of steem.js, which no longer exists. It now uses `https://api.steemit.com`.
+- The extension's icons no longer contain an invalid PNG chunk, which makes the Chrome
+  Web Store reject the package.
+
+### Security
+
+- Delegations and witness unvotes open SteemLogin instead of SteemConnect. SteemConnect
+  has closed and its address now leads to an unrelated site, so do not enter a key there.
+
 ## [1.1.0] - 2026-07-14
 
 ### Added
@@ -96,5 +120,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rendered, so a failed request's body (for example a Cloudflare challenge page)
   can no longer inject markup into the popup or trip the content-security policy.
 
+[Unreleased]: https://github.com/DoctorLai/SteemTools/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.1.0
 [1.0.0]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.0.0

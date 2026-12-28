@@ -5,6 +5,7 @@ report problems.
 
 ## Getting help
 
+- **How to use it** — follow the [tutorial](https://doctorlai.github.io/SteemTools/).
 - **Bugs** — search the [issue tracker](https://github.com/DoctorLai/SteemTools/issues)
   first, then open a new issue using the
   [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
@@ -26,7 +27,7 @@ To help us resolve things quickly, please include:
 
 And make sure you are on the latest version:
 
-1. Update from the Chrome Web Store, or pull the latest `master`.
+1. Update from the Chrome Web Store, or pull the latest `main`.
 2. Reload the extension at `chrome://extensions` → **Reload**.
 
 ## Response times
