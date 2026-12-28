@@ -130,9 +130,9 @@ function getVP(id, dom, server) {
           '</I>' +
           s
       );
-      if (result < 30) {
+      if (total_vp < 30) {
         dom.css('background-color', 'red');
-      } else if (result < 60) {
+      } else if (total_vp < 60) {
         dom.css('background-color', 'orange');
       } else {
         dom.css('background-color', 'green');
@@ -281,7 +281,7 @@ const getYourDownvotes = () => {
             sorttable.makeSortable(document.getElementById('downvote_list2'));
           } else {
             $('div#downvoters_div2').html(
-              "<font color=blue>It could be any of these: (1) No Deleted Comments (2) Invalid ID (3) API or SteemSQL server failed. Contact <a rel=nofollow target=_blank href='https://steemit.com/@justyy/'>@justyy</a> if you are not sure. Thanks!</font>"
+              "<font color=blue>It could be any of these: (1) No Downvotes (2) Invalid ID (3) API or SteemSQL server failed. Contact <a rel=nofollow target=_blank href='https://steemit.com/@justyy/'>@justyy</a> if you are not sure. Thanks!</font>"
             );
           }
         },
@@ -311,9 +311,13 @@ function getServerInfo(server, dom) {
     success: function (result) {
       let s = '<ul>';
       s += '<li><B>Server: </B>' + server + '</li>';
-      s += '<li><B>SteemSQL Block Number: </B>' + result['block_num'] + '</li>';
-      s += '<li><B>Timestamp: </B>' + result['timestamp'] + '</li>';
-      s += '<li><B>Gap: </B>' + result['seconds'] + ' seconds</li>';
+      if (result) {
+        s += '<li><B>SteemSQL Block Number: </B>' + result['block_num'] + '</li>';
+        s += '<li><B>Timestamp: </B>' + result['timestamp'] + '</li>';
+        s += '<li><B>Gap: </B>' + result['seconds'] + ' seconds</li>';
+      } else {
+        s += '<li><B>SteemSQL: </B>no data</li>';
+      }
       s += '</ul>';
       dom.html(s);
     },
@@ -451,7 +455,6 @@ const handleAccountWitness = () => {
 
 // profile API
 const handleProfile = (dom, input, btn) => {
-  textPressEnterButtonClick(input, btn);
   let server = getServer();
   server = server || default_server;
   let id = prepareId($(input).val());
@@ -481,7 +484,6 @@ const handleProfile = (dom, input, btn) => {
 
         s += addKeyValue(result, 'id');
         s += addKeyValue(result, 'created');
-        s += addKeyValue(result, 'last_vote_time');
         s += addKeyValue(result, 'steem');
         s += addKeyValue(result, 'rep');
         s += addKeyValue(result, 'online');
@@ -489,23 +491,8 @@ const handleProfile = (dom, input, btn) => {
         s += addKeyValue(result, 'sbd');
         s += addKeyValue(result, 'value');
         s += addKeyValue(result, 'vp');
-        s += '<tr><td>received_sp</td><td>' + result['esp']['received_sp'] + '</td></tr>';
-        s +=
-          '<tr><td>delegated_vesting_shares</td><td>' +
-          result['esp']['delegated_vesting_shares'] +
-          '</td></tr>';
-        s +=
-          '<tr><td>effective_vesting_shares</td><td>' +
-          result['esp']['effective_vesting_shares'] +
-          '</td></tr>';
-        s += '<tr><td>vesting_shares</td><td>' + result['esp']['vesting_shares'] + '</td></tr>';
-        s +=
-          '<tr><td>received_vesting_shares</td><td>' +
-          result['esp']['received_vesting_shares'] +
-          '</td></tr>';
-        s += '<tr><td>vesting_sp</td><td>' + result['esp']['vesting_sp'] + '</td></tr>';
-        s += '<tr><td>esp</td><td>' + result['esp']['esp'] + '</td></tr>';
-        s += '<tr><td>delegated_sp</td><td>' + result['esp']['delegated_sp'] + '</td></tr>';
+        s += addKeyValue(result['esp'], 'sp');
+        s += addKeyValue(result['esp'], 'esp');
         s += '</tbody>';
         s += '</table>';
         dom.html(s);
@@ -905,7 +892,7 @@ document.addEventListener(
               sorttable.makeSortable(document.getElementById('downvote_list'));
             } else {
               $('div#downvoters_div').html(
-                "<font color=blue>It could be any of these: (1) No Deleted Comments (2) Invalid ID (3) API or SteemSQL server failed. Contact <a rel=nofollow target=_blank href='https://steemit.com/@justyy/'>@justyy</a> if you are not sure. Thanks!</font>"
+                "<font color=blue>It could be any of these: (1) No Downvotes (2) Invalid ID (3) API or SteemSQL server failed. Contact <a rel=nofollow target=_blank href='https://steemit.com/@justyy/'>@justyy</a> if you are not sure. Thanks!</font>"
               );
             }
           },
@@ -1482,6 +1469,7 @@ document.addEventListener(
     // profile
     let input = $('input#account_id');
     let btn = $('button#btn_profile');
+    textPressEnterButtonClick(input, btn);
     btn.click(function () {
       handleProfile($('div#profile_result'), input, btn);
     });
