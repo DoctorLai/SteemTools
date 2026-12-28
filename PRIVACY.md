@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-07-14_
+_Last updated: 2026-12-28_
 
 Steem Tools is an open-source browser extension. This document explains what data
 the extension handles and where it goes. The source code is available for review in
@@ -22,10 +22,14 @@ Sync is enabled). It is **not** sent to the extension author.
 
 ## Private keys
 
-When you use the wallet or delegation features, your private key is used **locally**
-in your browser to sign the transaction, which is then broadcast to a Steem node of
-your choice. Your key is never sent to any third-party server operated by the
-extension author. If you do not tick _Save Key_, your key is not persisted at all.
+When you use the wallet, your private key is used **locally** in your browser to sign
+the transaction, which is then broadcast to a Steem node of your choice. Your key is
+never sent to any third-party server operated by the extension author. If you do not
+tick _Save Key_, your key is not persisted at all.
+
+To delegate Steem Power, the extension opens [SteemLogin](https://steemlogin.com), a
+third-party site, with the account names and amount that you entered. You confirm the
+delegation there, so SteemLogin handles the key that you use.
 
 We strongly recommend using a dedicated posting key rather than your owner or active
 key wherever possible.

@@ -68,7 +68,7 @@ console, a multi-send wallet and more.
   reputation, estimated account value and curation stats.
 - **Watch your friends** — pin extra account ids to see their VP, reputation and value
   at a glance.
-- **Delegations** — delegate Steem Power via SteemConnect and look up any account's
+- **Delegations** — delegate Steem Power via SteemLogin and look up any account's
   **delegators** and **delegatees**.
 - **Downvotes** — see who downvoted you, and review the downvotes you have cast.
 - **Witnesses** — witness lookup, the top active witnesses, and the witnesses you vote

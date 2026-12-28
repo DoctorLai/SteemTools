@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Delegations and witness unvotes open SteemLogin instead of SteemConnect. SteemConnect
+  has closed and its address now leads to an unrelated site, so do not enter a key there.
+
 ## [1.1.0] - 2026-07-14
 
 ### Added

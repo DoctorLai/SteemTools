@@ -397,7 +397,7 @@ const handleAccountWitness = () => {
               let status = "<font color='green'>Yes</font>";
               if (result[i]['signing_key'].includes('1111111111')) {
                 status =
-                  "<font color='red'>No</font><BR/><a target=_blank rel='nofollow noopener noreferrer' href='https://steemconnect.com/sign/account_witness_vote?approve=0&witness=" +
+                  "<font color='red'>No</font><BR/><a target=_blank rel='nofollow noopener noreferrer' href='https://steemlogin.com/sign/account_witness_vote?approve=0&witness=" +
                   encodeURIComponent(result[i]['name']).replace(/'/g, '%27') +
                   "'><font color=red><B>Unvote</B></font></a>";
               }
@@ -569,8 +569,8 @@ const handleDelegationForm = () => {
       $('input#amount').focus();
       return;
     }
-    let steemconnect =
-      'https://v2.steemconnect.com/sign/delegateVestingShares?delegator=' +
+    let steemlogin =
+      'https://steemlogin.com/sign/delegateVestingShares?delegator=' +
       delegator +
       '&delegatee=' +
       delegatee +
@@ -578,7 +578,7 @@ const handleDelegationForm = () => {
       amount +
       ' ' +
       unit;
-    chrome.tabs.create({ url: steemconnect });
+    chrome.tabs.create({ url: steemlogin });
   });
 };
 
