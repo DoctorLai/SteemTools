@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The extension's icons no longer contain an invalid PNG chunk, which makes the Chrome
   Web Store reject the package.
 - The node list no longer offers two nodes that no longer exist.
+- The value of an account is shown again. It uses market prices, like the official wallet.
 
 ### Security
 

@@ -194,22 +194,35 @@ function getRep(id, dom, server) {
   });
 }
 
+// market prices in US dollars, requested once for all accounts
+let prices;
+
 // get account value
 const getAccountValue = (id, dom, server) => {
   server = server || default_node;
   steem.api.setOptions({ url: server });
 
-  steem.api.getAccounts([id], function (err, result) {
-    if (!err) {
-      var av = steem.formatter.estimateAccountValue(result[0]);
-      av.then((x) => {
-        dom.html('<i>@' + id + "'s Account Value is</i> <B>$" + x + '</B>');
-      });
+  prices = prices || $.getJSON('https://' + default_server + '/api/steemit/info/?hash=' + hash);
+  Promise.all([
+    steem.api.getAccountsAsync([id]),
+    steem.api.getDynamicGlobalPropertiesAsync(),
+    prices,
+  ])
+    .then(([[account], gprops, { market_price, sbd }]) => {
+      // steem.js cannot get the price itself, because it asks for the account "{username}".
+      // It returns the value in SBD, so convert that to dollars.
+      const feed_price = { base: market_price / sbd + ' SBD', quote: '1.000 STEEM' };
+      return steem.formatter
+        .estimateAccountValue(account, { gprops, feed_price })
+        .then((value) => (value * sbd).toFixed(2));
+    })
+    .then((x) => {
+      dom.html('<i>@' + id + "'s Account Value is</i> <B>$" + x + '</B>');
       logit($('textarea#about'), 'getAccountValue Finished: ' + server + ': ' + id);
-    } else {
+    })
+    .catch((err) => {
       logit($('textarea#about'), 'getAccountValue Error: ' + err);
-    }
-  });
+    });
 };
 
 // handle Your Downvotes Tab
