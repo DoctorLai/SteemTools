@@ -44,6 +44,10 @@
     "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.10.3"
   },
+  "overrides": {
+    "glob": "^15.0.17",
+    "minimatch": "^11.0.28"
+  },
   "engines": {
     "node": ">=20"
   }
