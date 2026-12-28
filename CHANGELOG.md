@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A [tutorial site](https://doctorlai.github.io/SteemTools/) in English and Chinese,
+  which CI deploys to GitHub Pages. It uses Google Analytics and Google AdSense, and the
+  privacy policy now covers both. The extension itself still uses neither.
+
 ### Fixed
 
 - The Delegators tab shows its results instead of loading forever. The API returns one

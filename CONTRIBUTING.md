@@ -42,6 +42,7 @@ the vendored libraries are ignored (see `.prettierignore` and `eslint.config.js`
 | `npm run check`         | Lint + format check + tested coverage (the CI gate) |
 | `npm run gen:version`   | Regenerate `js/version.js` build metadata           |
 | `npm run build`         | Produce a Web Store-ready zip in `dist/`            |
+| `npm run build:site`    | Build the tutorial site into `dist/site/`           |
 
 ### Loading the extension locally
 
