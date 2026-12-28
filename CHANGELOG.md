@@ -120,5 +120,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rendered, so a failed request's body (for example a Cloudflare challenge page)
   can no longer inject markup into the popup or trip the content-security policy.
 
+[Unreleased]: https://github.com/DoctorLai/SteemTools/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.1.0
 [1.0.0]: https://github.com/DoctorLai/SteemTools/releases/tag/v1.0.0

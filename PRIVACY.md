@@ -21,7 +21,8 @@ available whenever you open the popup. This may include:
 - Your private posting/active key — **only if** you explicitly tick _Save Key_.
 
 This data is stored by your browser (and synced to your Google account if Chrome
-Sync is enabled). It is **not** sent to the extension author.
+Sync is enabled). It is **not** sent to the extension author, except in the
+[network requests](#network-requests) below.
 
 ## Private keys
 
@@ -52,6 +53,9 @@ including:
 
 On supported Steem front-ends, the content script sends the post author and
 permlink to a helper API to display the list of resteems.
+
+If you click _Full Screen_ in the _Steem-Js_ tab, your code opens in the author's online
+editor (`steemyy.com`). The address of that page contains the code.
 
 ## What the extension does **not** do
 
