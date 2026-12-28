@@ -16,6 +16,7 @@ const {
   escapeHtml,
   safeExternalUrl,
   isNumeric,
+  hasMarketPrices,
   storageKey,
   readNamespacedStorage,
   formatVersion,
@@ -111,6 +112,12 @@ describe('formatReputation', () => {
     expect(formatReputation(null)).toBeNull();
   });
 
+  it('shows the neutral score for new accounts and small votes of either sign', () => {
+    expect(formatReputation('0')).toBe(25);
+    expect(formatReputation(1000)).toBe(25);
+    expect(formatReputation('-1000')).toBe(25);
+  });
+
   it('converts a large positive raw reputation', () => {
     expect(formatReputation(1000000000000)).toBeCloseTo(52, 2);
   });
@@ -188,6 +195,15 @@ describe('isNumeric', () => {
   });
 });
 
+describe('hasMarketPrices', () => {
+  it('requires usable USD quotes for both STEEM and SBD', () => {
+    expect(hasMarketPrices({ market_price: 0.04, sbd: 0.39 })).toBe(true);
+    expect(hasMarketPrices({ market_price: 0.04, sbd: 0 })).toBe(false);
+    expect(hasMarketPrices({ sbd: 0.39 })).toBe(false);
+    expect(hasMarketPrices(null)).toBe(false);
+  });
+});
+
 describe('textPressEnterButtonClick', () => {
   it('clicks the button when Enter is pressed', () => {
     let handler;
@@ -196,13 +212,17 @@ describe('textPressEnterButtonClick', () => {
         handler = fn;
       },
     };
-    const button = { click: jest.fn() };
+    const button = { click: jest.fn(), is: jest.fn().mockReturnValue(false) };
 
     textPressEnterButtonClick(text, button);
     handler({ keyCode: 13 });
     expect(button.click).toHaveBeenCalledTimes(1);
 
     handler({ keyCode: 65 });
+    expect(button.click).toHaveBeenCalledTimes(1);
+
+    button.is.mockReturnValue(true);
+    handler({ keyCode: 13 });
     expect(button.click).toHaveBeenCalledTimes(1);
   });
 });

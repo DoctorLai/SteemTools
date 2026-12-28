@@ -35,7 +35,7 @@ const prepareId = (id) => {
 // button click when press enter in text
 const textPressEnterButtonClick = (text, button) => {
   text.keydown(function (e) {
-    if (e.keyCode == 13) {
+    if (e.keyCode == 13 && !button.is(':disabled')) {
       button.click();
     }
   });
@@ -64,13 +64,9 @@ const getChromeVersion = () => {
 // PR not merged yet: https://github.com/steemit/steem-js/pull/345
 const formatReputation = function (reputation, decimal_places = 3) {
   if (reputation == null) return reputation;
-  let neg = reputation < 0;
-  let rep = String(reputation);
-  rep = neg ? rep.substring(1) : rep;
-  let v = Math.log10((rep > 0 ? rep : -rep) - 10) - 9;
-  v = neg ? -v : v;
-  let vv = v * 9 + 25;
-  return +(Math.round(vv + 'e+' + decimal_places) + 'e-' + decimal_places);
+  const magnitude = Math.log10(Math.max(1e9, Math.abs(reputation))) - 9;
+  const score = 25 + Math.sign(reputation) * magnitude * 9;
+  return +(Math.round(score + 'e+' + decimal_places) + 'e-' + decimal_places);
 };
 
 // get last week
@@ -121,6 +117,9 @@ const safeExternalUrl = (value) => {
 const isNumeric = (n) => {
   return !isNaN(parseFloat(n)) && isFinite(n);
 };
+
+const hasMarketPrices = (info) =>
+  [info?.market_price, info?.sbd].every((price) => isNumeric(price) && price > 0);
 
 // localStorage keys are namespaced with the app's short name to avoid clashing
 // with anything else stored on the same origin.
@@ -179,6 +178,7 @@ if (typeof module !== 'undefined' && module.exports) {
     escapeHtml,
     safeExternalUrl,
     isNumeric,
+    hasMarketPrices,
     storageKey,
     readNamespacedStorage,
     formatVersion,

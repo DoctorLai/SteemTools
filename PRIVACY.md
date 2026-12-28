@@ -31,9 +31,10 @@ the transaction, which is then broadcast to a Steem node of your choice. Your ke
 never sent to any third-party server operated by the extension author. If you do not
 tick _Save Key_, your key is not persisted at all.
 
-To delegate Steem Power, the extension opens [SteemLogin](https://steemlogin.com), a
-third-party site, with the account names and amount that you entered. You confirm the
-delegation there, so SteemLogin handles the key that you use.
+The extension opens [SteemLogin](https://steemlogin.com), a third-party site, with
+the account names and amount for a delegation or the witness name for an unvote.
+SteemLogin handles any key you enter on its site. The extension does not send it
+your saved wallet key.
 
 We strongly recommend using a dedicated posting key rather than your owner or active
 key wherever possible.
@@ -43,12 +44,12 @@ key wherever possible.
 To display blockchain and account information, the extension calls public APIs,
 including:
 
-- Public Steem RPC nodes (configurable in _Settings_), for example
+- Public Steem RPC nodes (configurable in _Setting_), for example
   `https://api.steemit.com`.
 - A Steem Tools helper API operated by the author (`api.justyy.workers.dev`, a
-  Cloudflare Worker) to fetch aggregated data such as delegators, downvotes,
-  witnesses and deleted comments. These requests include the Steem account id you
-  are querying.
+  Cloudflare Worker) for market prices and account data. Lookups for delegators,
+  downvotes, witnesses and deleted comments include the Steem account id you are
+  querying. The market price request does not include account ids.
 - Account pictures from `steemitimages.com`, the image server of steemit.com.
 
 On supported Steem front-ends, the content script sends the post author and

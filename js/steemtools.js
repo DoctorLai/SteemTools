@@ -105,12 +105,13 @@ function getVP(id, dom, server) {
   steem.api.setOptions({ url: server });
 
   steem.api.getAccounts([id], function (err, response) {
-    if (!err) {
+    if (!err && response?.[0]) {
       let result = response[0].voting_power;
       let last_vote_time = response[0].last_vote_time;
-      let diff = (Date.now() - Date.parse(last_vote_time)) / 1000;
+      // Steem timestamps are UTC even when the node omits the trailing Z.
+      let diff = (Date.now() - moment.utc(last_vote_time).valueOf()) / 1000;
       let regenerated_vp = (diff * 10000) / 86400 / 5;
-      let total_vp = (result + regenerated_vp) / 100;
+      let total_vp = (Number(result) + regenerated_vp) / 100;
       total_vp = Math.min(100, total_vp);
       // get the Steem Blockchain HF20 Voting Mana Update
       let mana = response[0].voting_manabar;
@@ -141,7 +142,8 @@ function getVP(id, dom, server) {
       dom.css('width', total_vp + '%');
       logit($('textarea#about'), 'API Finished: VP - ' + server + ': ' + id);
     } else {
-      logit($('textarea#about'), 'API error: ' + server + ': ' + err);
+      dom.empty();
+      logit($('textarea#about'), 'API error: ' + server + ': ' + (err || 'No account: ' + id));
     }
   });
 }
@@ -156,6 +158,10 @@ function getCuration(id, dom, server) {
     type: 'GET',
     url: api,
     success: function (result) {
+      if (![result?.['24hr'], result?.['7d'], result?.avg].every(Number.isFinite)) {
+        dom.text('Curation stats unavailable.');
+        return;
+      }
       let c_24 = result['24hr'].toFixed(2);
       let c_7 = result['7d'].toFixed(2);
       let c_avg = result['avg'].toFixed(2);
@@ -169,6 +175,7 @@ function getCuration(id, dom, server) {
       dom.html(s);
     },
     error: function (request, status, error) {
+      dom.text('Curation stats unavailable.');
       logit($('textarea#about'), 'Response: ' + request.responseText);
       logit($('textarea#about'), 'Error: ' + error);
       logit($('textarea#about'), 'Status: ' + status);
@@ -184,44 +191,46 @@ function getRep(id, dom, server) {
   steem.api.setOptions({ url: server });
 
   steem.api.getAccounts([id], function (err, response) {
-    if (!err) {
+    if (!err && response?.[0]) {
       let result = formatReputation(response[0].reputation);
       dom.html('<i>@' + id + "'s Reputation is</i> <B>" + result + '</B>');
       logit($('textarea#about'), 'API Finished: Reputation/Account Value - ' + id);
     } else {
-      logit($('textarea#about'), 'API error: ' + id + ': ' + err);
+      dom.empty();
+      logit($('textarea#about'), 'API error: ' + id + ': ' + (err || 'Account not found'));
     }
   });
 }
-
-// market prices in US dollars, requested once for all accounts
-let prices;
 
 // get account value
 const getAccountValue = (id, dom, server) => {
   server = server || default_node;
   steem.api.setOptions({ url: server });
 
-  prices = prices || $.getJSON('https://' + default_server + '/api/steemit/info/?hash=' + hash);
   Promise.all([
     steem.api.getAccountsAsync([id]),
     steem.api.getDynamicGlobalPropertiesAsync(),
-    prices,
+    getBlockchainInfo(),
   ])
-    .then(([[account], gprops, { market_price, sbd }]) => {
+    .then(([[account], gprops, info]) => {
+      if (!account) throw new Error('Account not found: ' + id);
+      if (!hasMarketPrices(info)) throw new Error('Market prices unavailable');
+      const { market_price, sbd } = info;
       // steem.js cannot get the price itself, because it asks for the account "{username}".
       // It returns the value in SBD, so convert that to dollars.
       const feed_price = { base: market_price / sbd + ' SBD', quote: '1.000 STEEM' };
       return steem.formatter
         .estimateAccountValue(account, { gprops, feed_price })
-        .then((value) => (value * sbd).toFixed(2));
+        .then((value) => value * sbd);
     })
-    .then((x) => {
-      dom.html('<i>@' + id + "'s Account Value is</i> <B>$" + x + '</B>');
+    .then((usd) => {
+      if (!Number.isFinite(usd)) throw new Error('Invalid account value');
+      dom.html('<i>@' + id + "'s Account Value is</i> <B>$" + usd.toFixed(2) + '</B>');
       logit($('textarea#about'), 'getAccountValue Finished: ' + server + ': ' + id);
     })
     .catch((err) => {
-      logit($('textarea#about'), 'getAccountValue Error: ' + err);
+      dom.text('Account value unavailable for @' + id + '.');
+      logit($('textarea#about'), 'getAccountValue Error: ' + (err?.statusText || err));
     });
 };
 
@@ -311,10 +320,10 @@ function getServerInfo(server, dom) {
     success: function (result) {
       let s = '<ul>';
       s += '<li><B>Server: </B>' + server + '</li>';
-      if (result) {
-        s += '<li><B>SteemSQL Block Number: </B>' + result['block_num'] + '</li>';
-        s += '<li><B>Timestamp: </B>' + result['timestamp'] + '</li>';
-        s += '<li><B>Gap: </B>' + result['seconds'] + ' seconds</li>';
+      if (result?.block_num != null && result.timestamp != null && result.seconds != null) {
+        s += '<li><B>SteemSQL Block Number: </B>' + escapeHtml(result.block_num) + '</li>';
+        s += '<li><B>Timestamp: </B>' + escapeHtml(result.timestamp) + '</li>';
+        s += '<li><B>Gap: </B>' + escapeHtml(result.seconds) + ' seconds</li>';
       } else {
         s += '<li><B>SteemSQL: </B>no data</li>';
       }
@@ -453,6 +462,11 @@ const handleAccountWitness = () => {
   });
 };
 
+const addKeyValue = (result, key) => {
+  const value = result?.[key];
+  return value == null ? '' : '<tr><td>' + key + '</td><td>' + escapeHtml(value) + '</td></tr>';
+};
+
 // profile API
 const handleProfile = (dom, input, btn) => {
   let server = getServer();
@@ -473,14 +487,10 @@ const handleProfile = (dom, input, btn) => {
     },
     success: function (response) {
       let result = response;
-      if (result) {
+      if (result?.id) {
         let s = '';
         s += '<table>';
         s += '<thead><tr><th style="width:30%">Key</th><th>Value</th></tr></thead><tbody>';
-
-        const addKeyValue = (result, x) => {
-          return '<tr><td>' + x + '</td><td>' + result[x] + '</td></tr>';
-        };
 
         s += addKeyValue(result, 'id');
         s += addKeyValue(result, 'created');
@@ -497,31 +507,33 @@ const handleProfile = (dom, input, btn) => {
         s += '</table>';
         dom.html(s);
       } else {
-        dom.html('');
+        dom.text('Account profile unavailable.');
       }
     },
   });
 };
 
-// steem blockchain information
-const getInfor = (dom) => {
-  let server = getServer();
-  server = server || default_server;
+// Share the Data tab's request with all account estimates. Allow a retry after a bad quote.
+let infoRequest;
+const getBlockchainInfo = () => {
+  if (infoRequest) return infoRequest;
+  const server = getServer() || default_server;
+  const dom = $('div#info_div');
   dom.html('<img src="images/loading.gif"/>');
-  $.ajax({
+  infoRequest = $.ajax({
     dataType: 'json',
-    url: 'https://' + server + '/api/steemit/info/' + '?hash=' + hash,
+    url: 'https://' + server + '/api/steemit/info/?hash=' + hash,
     cache: false,
-    success: function (response) {
-      let result = response;
-      if (result) {
+    error: function (request, status, error) {
+      infoRequest = null;
+      dom.html(apiErrorHtml(server, error, request));
+    },
+    success: function (result) {
+      if (!hasMarketPrices(result)) infoRequest = null;
+      if (result && Object.keys(result).length) {
         let s = '';
         s += '<table>';
         s += '<thead><tr><th style="width:30%">Key</th><th>Value</th></tr></thead><tbody>';
-
-        const addKeyValue = (result, x) => {
-          return '<tr><td>' + x + '</td><td>' + result[x] + '</td></tr>';
-        };
 
         s += addKeyValue(result, 'account_num');
         s += addKeyValue(result, 'time');
@@ -530,20 +542,18 @@ const getInfor = (dom) => {
         s += addKeyValue(result, 'hardfork_version');
         s += addKeyValue(result, 'market_price');
         s += addKeyValue(result, 'feed_price');
-        s +=
-          '<tr><td>blockchain_version</td><td>' +
-          result['version']['blockchain_version'] +
-          '</td></tr>';
-        s += '<tr><td>steem_revision</td><td>' + result['version']['steem_revision'] + '</td></tr>';
-        s += '<tr><td>fc_revision</td><td>' + result['version']['fc_revision'] + '</td></tr>';
+        s += addKeyValue(result.version, 'blockchain_version');
+        s += addKeyValue(result.version, 'steem_revision');
+        s += addKeyValue(result.version, 'fc_revision');
         s += '</tbody>';
         s += '</table>';
         dom.html(s);
       } else {
-        dom.html('');
+        dom.text('Blockchain data unavailable.');
       }
     },
   });
+  return infoRequest;
 };
 
 // handle delegation form
@@ -665,7 +675,7 @@ document.addEventListener(
           let id = prepareId(settings['steemit_id']);
           $('input#steemit_id').val(id);
           if (validId(id)) {
-            getVP(id, $('div#account_vp'), settings['server']);
+            getVP(id, $('div#account_vp'), settings['nodes']);
             getRep(id, $('div#account_rep'), settings['nodes']);
             getAccountValue(id, $('div#account_value'), settings['nodes']);
             $('input#delegator').val(id);
@@ -678,8 +688,7 @@ document.addEventListener(
             $('input#witness_id').val(id);
             $('input#witness_id2').val(id);
             $('input#account_id').val(id);
-            $('a#profile').html('@' + id);
-            $('h4#profile_id').html('@' + id);
+            $('#profile_id').text('@' + id);
             if (settings['save_key'] !== null) {
               $('input#save_key').attr('checked', settings['save_key']);
             }
@@ -736,8 +745,8 @@ document.addEventListener(
               $('div#friends_vp_rep').append("<div id='account_rep_" + tid + "'> </div>");
               $('div#friends_vp_rep').append("<div id='account_value_" + tid + "'> </div>");
               getRep(id, $('div#account_rep_' + tid), settings['nodes']);
-              getVP(id, $('div#account_vp_' + tid), settings['server']);
-              getAccountValue(id, $('div#account_value_' + tid), settings['server']);
+              getVP(id, $('div#account_vp_' + tid), settings['nodes']);
+              getAccountValue(id, $('div#account_value_' + tid), settings['nodes']);
             }
           }
         }
@@ -1061,9 +1070,8 @@ document.addEventListener(
       let id = prepareId($('input#steem_basic').val());
       if (validId(id)) {
         let nodes = $('#nodes').val();
-        let server = $('select#server').val();
         getRep(id, $('div#basic_result_rep'), nodes);
-        getVP(id, $('div#basic_result_vp'), server);
+        getVP(id, $('div#basic_result_vp'), nodes);
         getAccountValue(id, $('div#basic_result_value'), nodes);
       } else {
         alert('Not a Valid Steem ID.');
@@ -1465,7 +1473,7 @@ document.addEventListener(
       }
     });
     // get information
-    getInfor($('div#info_div'));
+    getBlockchainInfo();
     // profile
     let input = $('input#account_id');
     let btn = $('button#btn_profile');

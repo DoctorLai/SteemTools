@@ -77,9 +77,9 @@ console, a multi-send wallet and more.
 - **Delegations** — delegate Steem Power via SteemLogin and look up any account's
   **delegators** and **delegatees**.
 - **Downvotes** — see who downvoted you, and review the downvotes you have cast.
-- **Witnesses** — witness lookup, the top active witnesses, and the witnesses you vote
-  for (with one-click unvote).
-- **Deleted comments** — reveal deleted comments/posts for any account.
+- **Witnesses** — look up active witnesses and see who you vote for. To remove a
+  vote for an inactive witness, confirm the change in SteemLogin.
+- **Deleted comments** — look up records of deleted comments and posts.
 - **Power down** — check any account's power-down schedule.
 - **Reputation calculator** — convert a raw reputation into the friendly number.
 - **Steem-JS console** — run [steem.js](https://github.com/steemit/steem-js) snippets
@@ -211,10 +211,10 @@ The background logic runs as a **service worker** (`js/background.js`, which
 
 ## Privacy
 
-Steem Tools does not use analytics or trackers. Your private keys are only ever used
-locally in your browser to sign transactions and are stored **only** if you explicitly
-choose _Save Key_. The separate tutorial site uses Google Analytics and may show Google
-AdSense ads. See the full [Privacy Policy](PRIVACY.md).
+The extension does not use analytics or trackers. The wallet signs transfers in your
+browser and saves your key **only** if you choose _Save Key_. Delegations and witness
+unvotes open SteemLogin for confirmation. The separate tutorial site uses Google
+Analytics and may show Google AdSense ads. See the full [Privacy Policy](PRIVACY.md).
 
 ## Contributing
 

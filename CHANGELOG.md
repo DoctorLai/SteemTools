@@ -24,11 +24,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The extension's icons no longer contain an invalid PNG chunk, which makes the Chrome
   Web Store reject the package.
 - The node list no longer offers two nodes that no longer exist.
-- The value of an account is shown again. It uses market prices, like the official wallet.
-- The voting power bar turns orange below 60% and red below 30%. It was always green.
-- Account Profile Lookup starts when you press Enter, and no longer lists fields that the
-  API stopped sending.
-- The General tab says that there is no SteemSQL data instead of showing "undefined".
+- Account value estimates use STEEM and SBD market prices. If either price is missing,
+  the next lookup retries instead of showing an invalid value.
+- Voting power uses the selected node and UTC timestamps. The bar turns orange below
+  60% and red below 30%.
+- Accounts with zero raw reputation show the neutral score of 25.
+- Enter starts a single Account Profile Lookup, even after repeated clicks.
+- Missing profile fields, curation stats and SteemSQL data no longer cause errors or
+  show "undefined".
 
 ### Security
 
